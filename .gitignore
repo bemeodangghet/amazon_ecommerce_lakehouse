@@ -90,3 +90,6 @@ spark-local*/
 *.iml
 .DS_Store
 Thumbs.db
+
+# More
+allbeauty_data_structure.txt
