@@ -86,7 +86,15 @@ def deduplicate_images(df: DataFrame) -> DataFrame:
 
     return df.withColumn(
         "images",
-        F.array_distinct(F.col("images")),
+        F.array_distinct(
+            F.filter(
+                F.coalesce(
+                    F.col("images"),
+                    F.array().cast("array<struct<attachment_type:string,large_image_url:string,medium_image_url:string,small_image_url:string>>"),
+                ),
+                lambda image: image.isNotNull(),
+            )
+        ),
     )
 
 def transform_reviews(

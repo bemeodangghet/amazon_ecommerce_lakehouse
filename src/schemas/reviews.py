@@ -18,7 +18,7 @@ REVIEW_IMAGE_SCHEMA = StructType([
 ])
 
 
-# Khai bao bronze schema
+# Khai bao bronze schema cho reviews
 BRONZE_REVIEWS_SCHEMA = StructType([
     StructField("asin", StringType(), True),
     StructField("parent_asin", StringType(), True),
